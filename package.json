@@ -1,0 +1,62 @@
+{
+  "name": "@mohmad-dev/bug2fix",
+  "version": "1.0.0",
+  "description": "Zero-dependency stack trace parser, bug classifier, code context extractor, and fix-plan generator for Node.js/Next.js, PHP/Laravel, and Python.",
+  "keywords": [
+    "bug2fix",
+    "stack-trace",
+    "debugging",
+    "triage",
+    "cli",
+    "ci",
+    "nextjs",
+    "laravel",
+    "python",
+    "typescript"
+  ],
+  "homepage": "https://github.com/mohmad-dev/bug2fix",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohmad-dev/bug2fix.git"
+  },
+  "license": "MIT",
+  "author": "mohmad-dev <dev.moe.ahmed@gmail.com>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "bug2fix": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "action.yml"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean && tsup src/cli.ts --format esm",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

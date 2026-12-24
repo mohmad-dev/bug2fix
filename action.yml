@@ -1,0 +1,42 @@
+name: 'Bug2Fix'
+description: 'Zero-dependency stack trace parser, bug classifier, and fix-plan generator for Node.js/Next.js, PHP/Laravel, and Python.'
+author: 'mohmad-dev'
+branding:
+  icon: 'tool'
+  color: 'orange'
+
+inputs:
+  file:
+    description: 'Path to crash log or Markdown bug report file'
+    required: true
+  repo:
+    description: 'Optional repository root for source code context extraction'
+    required: false
+    default: '.'
+  format:
+    description: 'Output format (text, json, markdown, github)'
+    required: false
+    default: 'github'
+  fail-on:
+    description: 'Minimum severity that fails CI (critical, high, medium, low, none)'
+    required: false
+    default: 'none'
+  out:
+    description: 'Optional file path to write the triage report'
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Run Bug2Fix
+      shell: bash
+      run: |
+        ARGS=("analyze" "${{ inputs.file }}" "--repo" "${{ inputs.repo }}" "--format" "${{ inputs.format }}" "--fail-on" "${{ inputs.fail-on }}")
+        if [ -n "${{ inputs.out }}" ]; then ARGS+=("--out" "${{ inputs.out }}"); fi
+        npx --yes @mohmad-dev/bug2fix@1.0.0 "${ARGS[@]}"
